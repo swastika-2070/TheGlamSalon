@@ -65,6 +65,14 @@ const galleryItems = [
   { src: "/images/careskin.webp", category: "Skin" },
 ];
 
+const videoReviews = [
+  { src: "/videos/review-video-1.mp4" },
+  { src: "/videos/review-video-2.mp4" },
+  { src: "/videos/review-video-3.mp4" },
+  { src: "/videos/review-video-4.mp4" },
+  { src: "/videos/review-video-5.mp4" },
+];
+
 const SLIDE_GROW = [5, 2.5, 1.2];
 const SLIDE_BRIGHTNESS = [1, 0.65, 0.4];
 
@@ -569,6 +577,66 @@ export default function GalleryPage() {
         </div>
         </div>
       </section>
+
+
+{/* VIDEO REVIEWS SECTION */}
+<section className="overflow-hidden bg-[#090909] px-0 py-16 sm:py-20 lg:py-24">
+
+  {/* Heading */}
+  <div className="mx-auto mb-10 max-w-7xl px-6 text-center sm:mb-14">
+    <p className="font-heading text-sm italic tracking-[0.2em] text-[#C5A059]">
+      THE GLAM EXPERIENCE
+    </p>
+
+    <h2 className="mt-3 font-accent text-4xl normal-case leading-tight tracking-normal text-[#F6F2EC] sm:text-5xl lg:text-[56px]">
+        A Glimpse of GLAM.
+      </h2>
+
+    <p className="mt-3 font-body text-xs tracking-wide text-white/50 sm:text-sm">
+      A glimpse of the experiences our clients love.
+    </p>
+  </div>
+
+  {/* Horizontal Video Carousel */}
+  <div
+    className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 sm:gap-5 sm:px-8 lg:gap-6 lg:px-12 [&::-webkit-scrollbar]:hidden"
+    style={{ scrollbarWidth: "none" }}
+  >
+    {videoReviews.map((video, index) => (
+      <div
+        key={index}
+        className="relative aspect-[9/16] w-[75vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-xl border border-white/10 bg-[#171717] sm:w-[290px] lg:w-[310px]"
+      >
+        <video
+          src={video.src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onTimeUpdate={(e) => {
+            const element = e.currentTarget;
+
+            // Replay after 2.5 seconds
+            if (element.currentTime >= 2.5) {
+              element.currentTime = 0;
+            }
+          }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
+        {/* Subtle bottom gradient */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/30 to-transparent" />
+      </div>
+    ))}
+  </div>
+
+  {/* Bottom caption */}
+  <p className="mt-6 text-center font-body text-[10px] tracking-[0.2em] text-white/40">
+    BEAUTY THAT SPEAKS FOR ITSELF
+  </p>
+
+</section>
 
       {/* BOTTOM CTA: MOBILE */}
 <section className="bg-[#090909] px-6 py-20 text-center sm:px-10 lg:hidden">

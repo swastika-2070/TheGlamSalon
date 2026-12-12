@@ -209,7 +209,7 @@ const serviceRecommendations: Record<
 
 const newTestimonials = [
   {
-    quote: "The best salon experience I've ever had. The attention to detail made me feel so looked after.",
+    quote: "The best salon experience I've ever had. The attention to detail made me gitfeel so looked after.",
     name: "Priya Sharma",
   },
   {
